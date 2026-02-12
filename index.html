@@ -7,8 +7,8 @@
     body {
         margin: 0;
         font-family: "Segoe UI", Arial, sans-serif;
-        background-color: #0f172a;
-        color: white;
+        background-color: #1e1e1e; /* sombre mais contraste bon */
+        color: #ffffff;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -16,51 +16,36 @@
     }
 
     .card {
-        background-color: #1e293b;
-        padding: 50px;
+        background-color: #2a2a2a; /* gris foncé */
+        padding: 40px;
         border-radius: 12px;
-        width: 650px;
-        box-shadow: 0 0 60px rgba(0,0,0,0.6);
+        width: 600px;
         text-align: center;
-        animation: fadeIn 0.6s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .logo {
-        font-size: 18px;
-        color: #94a3b8;
-        margin-bottom: 30px;
-        letter-spacing: 1px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.7);
     }
 
     h1 {
-        color: #f59e0b;
-        margin-bottom: 25px;
-        font-weight: 600;
+        color: #fbbf24; /* jaune visible */
+        margin-bottom: 20px;
     }
 
     p {
-        font-size: 19px;
-        line-height: 1.6;
-        margin: 15px 0;
+        font-size: 18px;
+        line-height: 1.5;
     }
 
     .beer {
-        font-size: 80px;
-        margin: 25px 0;
+        font-size: 60px;
+        margin: 20px 0;
     }
 
     button {
-        margin-top: 30px;
-        padding: 16px 35px;
+        margin-top: 25px;
+        padding: 15px 30px;
         font-size: 18px;
-        font-weight: 600;
-        border-radius: 8px;
+        font-weight: bold;
         border: none;
+        border-radius: 8px;
         cursor: pointer;
         background-color: #2563eb;
         color: white;
@@ -76,12 +61,61 @@
     }
 
     .confirmation {
-        margin-top: 25px;
+        margin-top: 20px;
         font-size: 18px;
         color: #4ade80;
         display: none;
     }
 
     .footer {
-        margin-top: 40px;
-        font-size: 13p
+        margin-top: 30px;
+        font-size: 12px;
+        color: #9ca3af;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Session non verrouillée détectée</h1>
+
+    <p>
+        Une activité a été détectée sur un poste laissé déverrouillé.
+    </p>
+
+    <p>
+        Conformément au protocole interne :
+        <strong>une tournée générale est requise demain.</strong>
+    </p>
+
+    <div class="beer">🍺</div>
+
+    <button id="acceptBtn" onclick="acceptSanction()">
+        J’accepte ma sanction
+    </button>
+
+    <div class="confirmation" id="confirmationMsg">
+        ✔ Confirmation enregistrée.<br>
+        Merci pour votre coopération !
+    </div>
+
+    <div class="footer">
+        Département Conformité & Sécurité IT
+    </div>
+</div>
+
+<script>
+function acceptSanction() {
+    const btn = document.getElementById("acceptBtn");
+    const msg = document.getElementById("confirmationMsg");
+
+    btn.innerText = "Sanction acceptée";
+    btn.classList.add("success");
+    btn.disabled = true;
+
+    msg.style.display = "block";
+}
+</script>
+
+</body>
+</html>
